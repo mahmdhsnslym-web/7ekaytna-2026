@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartLink - حكايتنا</title>
+    <style>
+        :root {
+            --main-gradient: linear-gradient(135deg, #ff75c3, #8f44fd);
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29);
+            color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.37);
+            width: 85%; max-width: 400px; text-align: center;
+        }
+
+        input {
+            width: 80%; padding: 12px; border-radius: 15px; border: none;
+            background: rgba(255,255,255,0.9); color: #333; text-align: center; margin: 15px 0;
+        }
+
+        .pink-purple-btn {
+            background: var(--main-gradient);
+            border: none; padding: 12px 30px; border-radius: 50px;
+            color: white; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 117, 195, 0.4);
+            width: 100%; transition: 0.3s;
+        }
+
+        #main-site { display: none; width: 95%; max-width: 450px; text-align: center; animation: fadeIn 1.5s; }
+
+        .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 15px 0; }
+        .timer-item { background: rgba(255,255,255,0.1); padding: 8px; border-radius: 12px; }
+        .timer-item span { display: block; font-size: 1.1rem; font-weight: bold; color: #ff75c3; }
+
+        .slider { position: relative; margin: 20px 0; }
+        .slider img { width: 100%; border-radius: 15px; display: none; border: 2px solid var(--glass); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .slider img.active { display: block; animation: zoomIn 0.5s; }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 100; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: white; color: #333; padding: 25px; border-radius: 20px;
+            width: 85%; max-width: 350px; text-align: center; line-height: 1.6;
+        }
+
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+        @keyframes zoomIn { from {transform: scale(0.9); opacity:0;} to {transform: scale(1); opacity:1;} }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong" loop>
+        <source src="https://files.catbox.moe/5jskxl.mp4" type="video/mp4">
+    </audio>
+
+    <div id="auth-screen" class="glass-card">
+        <div style="font-size: 40px;">❤️</div>
+        <h2 style="margin:0">Valentine</h2>
+        <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; margin: 15px 0;">
+            عيد الحب - جاهزة يا روحي؟ 💕
+        </div>
+        <p>اكتبي الباسورد يا روحي 🔒</p>
+        <input type="password" id="passInput" placeholder="....">
+        <button class="pink-purple-btn" onclick="checkUnlock()">دوسي هنا يا روح قلبي</button>
+        <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.7;">لمسة بسيطة وبعدها هتبدأ الحكاية ❤️</p>
+    </div>
+
+    <div id="main-site">
+        <div style="font-size: 40px;">❤️</div>
+        <h2 style="color: #ff75c3; margin-bottom: 5px;">بدايه حكايتنا</h2>
+        
+        <div class="glass-card" style="width: auto; margin-bottom: 15px;">
+            <div class="timer-grid">
+                <div class="timer-item"><span id="months">0</span><small>شهر</small></div>
+                <div class="timer-item"><span id="days">0</span><small>يوم</small></div>
+                <div class="timer-item"><span id="hours">0</span><small>ساعة</small></div>
+                <div class="timer-item"><span id="mins">0</span><small>دقيقة</small></div>
+            </div>
+            <div id="seconds-val" style="font-size: 0.8rem; opacity: 0.6;">ثانية: 0</div>
+        </div>
+
+        <div style="margin: 10px 0;">
+            <p>بعشقك 🎵</p>
+            <button class="pink-purple-btn" style="width: auto; padding: 5px 15px; font-size: 0.8rem;" onclick="toggleAudio()">تشغيل/إيقاف 🔊</button>
+        </div>
+
+        <h3 style="color: #ffd700; margin: 10px 0;">بحبك انت وبس</h3>
+
+        <div class="slider">
+            <img src="https://i.ibb.co/B5CqTWNC/image.jpg" class="active">
+            <img src="https://i.ibb.co/1NH34HX/image.jpg">
+            <img src="https://i.ibb.co/bjS8Z7Wn/image.jpg">
+            <img src="https://i.ibb.co/pvBPcTZp/image.jpg">
+            <img src="https://i.ibb.co/Z62zNt1N/image.jpg">
+            <button class="pink-purple-btn" style="width: auto; background: none; border: 1px solid white; margin-top: 10px;" onclick="nextSlide()">الصورة التالية ➡️</button>
+        </div>
+
+        <button class="pink-purple-btn" onclick="openModal('poemModal')">دوسي ما تستعجليش 😂❤️</button>
+        <button class="pink-purple-btn" style="margin-top: 10px; background: none; border: 2px solid #ff75c3;" onclick="openModal('finalModal')">في حاجة عايز أقولها..</button>
+    </div>
+
+    <div id="poemModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #ff4d8d;">رسالة ليكي</h3>
+            <p style="font-style: italic;">"تغيب الشمس والناس تنام..<br>يغيب القمر ويزيد الظلام..<br>لكن تغيب انت هذا حرام."</p>
+            <button onclick="closeModal('poemModal')" class="pink-purple-btn">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="finalModal" class="modal">
+        <div class="modal-content">
+            <p style="text-align: right; font-size: 0.9rem;">عارف إني بدقق في كل حاجة وبناقشك في كل صغيرة وكبيرة.. بس والله ده عشان أنتِ أغلى ما عندي، ومش عايز أي حاجة مهما كانت بسيطة توجع اللي بينا. أنا مش بعاتبك عشان أطلع صح، أنا بعاتبك عشان بحبك وعايزنا نفضل أحسن اتنين في الدنيا. حصل خير يا ست البنات.. بحبك.</p>
+            <button onclick="closeModal('finalModal')" class="pink-purple-btn">رجوع</button>
+        </div>
+    </div>
+
+    <script>
+        const _0x4f22 = "NS8xMC8yMDI1"; 
+
+        function checkUnlock() {
+            const input = document.getElementById('passInput').value;
+            if(btoa(input) === _0x4f22) {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('main-site').style.display = 'block';
+                document.getElementById('loveSong').play();
+                startTimer();
+            } else { alert('الباسورد غلط يروحي.. ركزي 😉'); }
+        }
+
+        function startTimer() {
+            const startDate = new Date("July 22, 2025 02:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = now - startDate;
+                document.getElementById('months').innerText = Math.floor(diff / (1000 * 60 * 60 * 24 * 30.44));
+                document.getElementById('days').innerText = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds-val').innerText = "ثانية: " + Math.floor((diff % (1000 * 60)) / 1000);
+            }, 1000);
+        }
+
+        let currentSlide = 0;
+        function nextSlide() {
+            const imgs = document.querySelectorAll('.slider img');
+            imgs[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % imgs.length;
+            imgs[currentSlide].classList.add('active');
+        }
+
+        function toggleAudio() {
+            const s = document.getElementById('loveSong');
+            s.paused ? s.play() : s.pause();
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    </script>
+</body>
+</html>
